@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Learning Guide</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.presentation {
+    width: 90%;
+    max-width: 850px;
+    min-height: 510px;
+    background: #1d293b;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px #0006;
+}
+
+.slide {
+    display: none;
+    animation: appear .4s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.tag {
+    color: #70d6ff;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #70d6ff;
+}
+
+p, li {
+    color: #d5deea;
+    line-height: 1.7;
+}
+
+.card {
+    background: #29384e;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    background: #70d6ff;
+    color: #101827;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #a5e8ff;
+    transform: translateY(-2px);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    border-top: 1px solid #405069;
+    padding-top: 20px;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    background: #53647c;
+}
+
+.dot.active {
+    background: #70d6ff;
+}
+
+.demo {
+    background: #f4f7fb;
+    color: #152238;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.demo p {
+    color: #26364a;
+}
+
+.demo button {
+    background: #2459a6;
+    color: white;
+}
+
+#progress {
+    color: #a9b8ca;
+    font-size: 13px;
+}
+
+.code {
+    background: #111a28;
+    padding: 15px;
+    border-radius: 10px;
+    color: #9ee6ff;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 600px) {
+    .presentation {
+        padding: 22px;
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+    <span class="tag">WEB DEVELOPMENT GUIDE</span>
+    <h1>From Ideas to Interactive Websites</h1>
+    <p>
+        A learning journey about researching, coding,
+        designing, and presenting a website using
+        HTML, CSS, and JavaScript.
+    </p>
+
+    <div class="card">
+        <h2>What will we learn?</h2>
+        <p>Discover how websites are planned, created,
+        organized, and presented using digital tools.</p>
+    </div>
+
+    <p><b>Let's begin our demonstration!</b></p>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+    <span class="tag">OBJECTIVE 01</span>
+    <h1>Research and Organization</h1>
+    <h2>Preparing research for the Internet</h2>
+
+    <p>
+        Before publishing a website, we need to collect
+        reliable information and organize it properly.
+    </p>
+
+    <div class="card">
+        <h3>How do we use this?</h3>
+        <ul>
+            <li>Gather information from reliable sources.</li>
+            <li>Identify the main topic and purpose.</li>
+            <li>Organize information into sections.</li>
+            <li>Check facts before publishing.</li>
+        </ul>
+    </div>
+
+    <button onclick="showResearch()">Try Research Checklist</button>
+    <div id="researchResult"></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+    <span class="tag">OBJECTIVE 02</span>
+    <h1>Understanding the Three Languages</h1>
+
+    <div class="card">
+        <h2>HTML – Structure</h2>
+        <p>HTML creates the content of a webpage, such as
+        headings, paragraphs, and images.</p>
+        <button onclick="showHTML()">Try HTML</button>
+    </div>
+
+    <div class="card">
+        <h2>CSS – Design</h2>
+        <p>CSS controls the appearance, including colors,
+        fonts, spacing, and layout.</p>
+        <button onclick="showCSS()">Try CSS</button>
+    </div>
+
+    <div class="card">
+        <h2>JavaScript – Interaction</h2>
+        <p>JavaScript makes a webpage interactive through
+        clickable buttons and changing content.</p>
+        <button onclick="showJS()">Try JavaScript</button>
+    </div>
+
+    <div id="languageDemo" class="demo">
+        <p>Select a language to see its purpose!</p>
+    </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+    <span class="tag">OBJECTIVE 03</span>
+    <h1>Creating a Simple Webpage</h1>
+
+    <p>
+        We combine HTML, CSS, and JavaScript to create
+        a webpage that people can view and interact with.
+    </p>
+
+    <div class="demo">
+        <h2 id="demoHeading">Welcome to My Website!</h2>
+        <p id="demoText">This is a simple webpage demonstration.</p>
+
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="changeColor()">Change Background</button>
+        <button onclick="resetDemo()">Reset</button>
+    </div>
+
+    <div class="card">
+        <h3>How does it work?</h3>
+        <p>HTML builds the webpage, CSS designs it,
+        and JavaScript makes its buttons function.</p>
+    </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+    <span class="tag">OBJECTIVE 04</span>
+    <h1>Presenting Project Ideas</h1>
+
+    <p>
+        Digital tools help us communicate our ideas
+        and show how our projects work.
+    </p>
+
+    <div class="card">
+        <h2>Tools we can use</h2>
+        <ul>
+            <li>PowerPoint – presenting information.</li>
+            <li>Canva – designing visual materials.</li>
+            <li>Visual Studio Code – writing code.</li>
+            <li>GitHub Pages – publishing websites.</li>
+        </ul>
+    </div>
+
+    <button onclick="showPresentation()">Show Project Idea</button>
+    <div id="projectResult"></div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+    <span class="tag">OBJECTIVE 05</span>
+    <h1>Reflection and Learning</h1>
+
+    <p>
+        Developing a website teaches us that creating
+        something digital requires planning, creativity,
+        patience, and problem-solving.
+    </p>
+
+    <div class="card">
+        <h2>What have we learned?</h2>
+        <ul>
+            <li>Research helps us create accurate content.</li>
+            <li>HTML, CSS, and JavaScript have different roles.</li>
+            <li>Websites need organization and proper design.</li>
+            <li>Digital tools help us present our ideas.</li>
+            <li>Testing helps us improve our projects.</li>
+        </ul>
+    </div>
+
+    <h2>Final Thought</h2>
+    <p>
+        A website is more than just a page on the Internet.
+        It is an idea transformed into something people
+        can explore, understand, and interact with.
+    </p>
+
+    <button onclick="restart()">Restart Presentation</button>
+</section>
+
+<!-- NAVIGATION -->
+<div class="controls">
+    <button onclick="moveSlide(-1)">← Previous</button>
+
+    <div class="dots" id="dots">
+        <button class="dot active" onclick="goToSlide(0)"></button>
+        <button class="dot" onclick="goToSlide(1)"></button>
+        <button class="dot" onclick="goToSlide(2)"></button>
+        <button class="dot" onclick="goToSlide(3)"></button>
+        <button class="dot" onclick="goToSlide(4)"></button>
+        <button class="dot" onclick="goToSlide(5)"></button>
+    </div>
+
+    <span id="progress">1 / 6</span>
+
+    <button onclick="moveSlide(1)">Next →</button>
+</div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+function updateSlide() {
+    slides.forEach((slide, index) => {
+        slide.classList.toggle("active", index === currentSlide);
+        dots[index].classList.toggle("active", index === currentSlide);
+    });
+
+    document.getElementById("progress").textContent =
+        (currentSlide + 1) + " / " + slides.length;
+}
+
+function moveSlide(direction) {
+    currentSlide += direction;
+
+    if (currentSlide < 0) currentSlide = 0;
+    if (currentSlide >= slides.length) {
+        currentSlide = slides.length - 1;
+    }
+
+    updateSlide();
+}
+
+function goToSlide(index) {
+    currentSlide = index;
+    updateSlide();
+}
+
+function restart() {
+    currentSlide = 0;
+    updateSlide();
+}
+
+// OBJECTIVE 1
+function showResearch() {
+    document.getElementById("researchResult").innerHTML = `
+        <div class="demo">
+        <h3>Research Checklist</h3>
+        <p>✓ Choose a topic</p>
+        <p>✓ Find reliable sources</p>
+        <p>✓ Organize information</p>
+        <p>✓ Review before publishing</p>
+        </div>`;
+}
+
+// OBJECTIVE 2
+function showHTML() {
+    document.getElementById("languageDemo").innerHTML =
+        "<h2>My First Heading</h2><p>This is my webpage content.</p>";
+}
+
+function showCSS() {
+    document.getElementById("languageDemo").innerHTML =
+        '<div style="background:#2459a6;color:white;padding:20px;border-radius:10px"><h2>Styled Website!</h2><p>CSS changes how a webpage looks.</p></div>';
+}
+
+function showJS() {
+    document.getElementById("languageDemo").innerHTML =
+        '<h2>JavaScript Demo</h2><button onclick="alert(\'JavaScript is working!\')">Click Me!</button>';
+}
+
+// OBJECTIVE 3
+function changeText() {
+    document.getElementById("demoHeading").textContent =
+        "You Changed the Heading!";
+    document.getElementById("demoText").textContent =
+        "JavaScript updates webpage content when you click a button.";
+}
+
+function changeColor() {
+    document.querySelector(".slide.active .demo").style.background =
+        "#b9e9ff";
+}
+
+function resetDemo() {
+    document.getElementById("demoHeading").textContent =
+        "Welcome to My Website!";
+    document.getElementById("demoText").textContent =
+        "This is a simple webpage demonstration.";
+    document.querySelector(".slide.active .demo").style.background =
+        "#f4f7fb";
+}
+
+// OBJECTIVE 4
+function showPresentation() {
+    document.getElementById("projectResult").innerHTML = `
+        <div class="demo">
+        <h2>Our Project Idea</h2>
+        <p>Title: Interactive Learning Website</p>
+        <p>Purpose: Help learners understand web development.</p>
+        <p>Features: Navigation, demonstrations, and clickable buttons.</p>
+        </div>`;
+}
+
+// KEYBOARD NAVIGATION
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") moveSlide(1);
+    if (event.key === "ArrowLeft") moveSlide(-1);
+});
+</script>
+
+</body>
+</html>
